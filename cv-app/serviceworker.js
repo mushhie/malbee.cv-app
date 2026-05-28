@@ -2,7 +2,7 @@
 // serviceworker.js — caches the appshell for offline use
 // =====================================================
 
-const CACHE_NAME = "mycv-cache-v3";
+const CACHE_NAME = "mycv-cache-v4";
 
 const ASSETS_TO_CACHE = [
   "./manifest.json",
@@ -15,6 +15,10 @@ const ASSETS_TO_CACHE = [
   "./javascript/app.js",
   "./images/logo.png",
   "./images/profile.jpg",
+  "./images/cv-profile.jpeg",
+  "./images/icon-circle.png",
+  "./images/icon-square-app.png",
+  "./images/InitialA.cv.png",
   "./images/icon-72.png",
   "./images/icon-96.png",
   "./images/icon-128.png",

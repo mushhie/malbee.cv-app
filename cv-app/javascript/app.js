@@ -48,7 +48,7 @@ const cvData = {
     { name: "ProjectLibre", hover: "Project planning & Gantt charts." },
     { name: "MS Access",    hover: "Databases, queries & forms." },
     { name: "SmartDraw",    hover: "Polished diagrams & visual layouts." },
-    { name: "Adobe Photoshop",    hover: "Poster design for campus events & social media." }
+    { name: "Adobe Photoshop",    hover: "Poster design for campus events & social media." },
     { name: "Adobe After Effects",    hover: "Logo animation for digital advertisements." }
   ],
 
@@ -497,5 +497,111 @@ function wireCopyButtons() {
         ta.remove();
       }
     });
+  });
+}
+
+/* ---------- 9. PWA Custom Install Prompt Banner ---------- */
+let deferredPrompt;
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  // Prevent Chrome 67 and earlier from automatically showing the prompt
+  e.preventDefault();
+  // Stash the event so it can be triggered later.
+  deferredPrompt = e;
+  // Show our custom install banner if it's not dismissed already
+  if (localStorage.getItem("cv-install-dismissed") !== "true") {
+    showInstallBanner();
+  }
+});
+
+function isIOS() {
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+}
+
+function isInStandaloneMode() {
+  return ("standalone" in window.navigator) && window.navigator.standalone;
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  // Show iOS install instructions banner after a short delay
+  setTimeout(() => {
+    if (isIOS() && !isInStandaloneMode() && localStorage.getItem("cv-ios-install-dismissed") !== "true") {
+      showIOSInstallBanner();
+    }
+  }, 2500);
+});
+
+function showInstallBanner() {
+  if (document.querySelector(".pwa-install-banner")) return;
+  
+  const banner = document.createElement("div");
+  banner.className = "pwa-install-banner";
+  banner.innerHTML = `
+    <div class="pwa-banner-content">
+      <img src="../images/icon-circle.png" alt="App Icon" class="pwa-banner-icon">
+      <div class="pwa-banner-text">
+        <h4>Install My CV PWA</h4>
+        <p>Add to your home screen for quick offline access!</p>
+      </div>
+      <div class="pwa-banner-actions">
+        <button class="pwa-btn-install" id="pwa-install-btn">Install</button>
+        <button class="pwa-btn-close" id="pwa-close-btn" aria-label="Dismiss">✕</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(banner);
+  
+  // Trigger animation
+  setTimeout(() => banner.classList.add("show"), 100);
+
+  document.getElementById("pwa-install-btn").addEventListener("click", () => {
+    banner.classList.remove("show");
+    setTimeout(() => banner.remove(), 300);
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then((choiceResult) => {
+        if (choiceResult.outcome === "accepted") {
+          console.log("User accepted the install prompt");
+        } else {
+          console.log("User dismissed the install prompt");
+        }
+        deferredPrompt = null;
+      });
+    }
+  });
+
+  document.getElementById("pwa-close-btn").addEventListener("click", () => {
+    banner.classList.remove("show");
+    setTimeout(() => banner.remove(), 300);
+    localStorage.setItem("cv-install-dismissed", "true");
+  });
+}
+
+function showIOSInstallBanner() {
+  if (document.querySelector(".pwa-install-banner")) return;
+  
+  const banner = document.createElement("div");
+  banner.className = "pwa-install-banner ios-banner";
+  banner.innerHTML = `
+    <div class="pwa-banner-content">
+      <img src="../images/icon-circle.png" alt="App Icon" class="pwa-banner-icon">
+      <div class="pwa-banner-text">
+        <h4>Install My CV PWA</h4>
+        <p>Tap the Share button <span class="share-icon-placeholder">⎋</span> and select <strong>'Add to Home Screen'</strong> 📲</p>
+      </div>
+      <div class="pwa-banner-actions">
+        <button class="pwa-btn-close" id="pwa-ios-close-btn">Got it</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(banner);
+  
+  // Trigger animation
+  setTimeout(() => banner.classList.add("show"), 100);
+
+  document.getElementById("pwa-ios-close-btn").addEventListener("click", () => {
+    banner.classList.remove("show");
+    setTimeout(() => banner.remove(), 300);
+    localStorage.setItem("cv-ios-install-dismissed", "true");
   });
 }
