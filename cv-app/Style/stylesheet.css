@@ -387,6 +387,17 @@ ul.bullets li { margin: 4px 0; }
 .slide-1 { background: linear-gradient(160deg, var(--surface), var(--yellow)); }
 .slide-2 { background: linear-gradient(160deg, var(--surface), var(--cream)); }
 .slide-emoji { font-size: 3.4rem; display: block; margin-bottom: 10px; }
+.slide-img {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid var(--pink-deep);
+  box-shadow: var(--shadow);
+  margin: 0 auto 14px;
+}
 .slide h3 { font-size: 1.15rem; margin-bottom: 6px; }
 .slide p { color: var(--brown-soft); max-width: 440px; margin: 0 auto; }
 

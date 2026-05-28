@@ -147,11 +147,11 @@ const cvData = {
       desc: "A DHT22 sensor reports the air temp and humidity around the plant so I know if it's too dry or too hot." },
 
     { title: "Soil Moisture",
-      img: "../images/temp-n-humidity-sensor.jpeg",
+      img: "../images/soil-moisture-sensor.jpeg",
       desc: "Capacitive probe in the soil tells me exactly when the plant is thirsty — no more guessing!" },
 
     { title: "Water Level",
-      img: "../images/soil-moisture-sensor.jpeg",
+      img: "../images/water-level-sensor.jpeg",
       desc: "It tracks how full the water reservoir is, so the auto-watering never runs dry." },
 
     { title: "Distance Detection",
@@ -166,11 +166,11 @@ const cvData = {
   projects: [
     { title: "Mobile CV PWA",
       desc:  "The very app you're using! Installable, offline-capable, pastel-themed.",
-      img:   "../images/profile.jpg", link: "#" },
+      img:   "../images/icon-square-app.png", link: "#" },
 
     { title: "Brunei Tourism Website",
       desc:  "A website made in Google Site for Brunei Tourism",
-      img:   "../images/brunei-tourism-website.jpg", link: "#https://sites.google.com/view/roboticstechonologyclub/" },
+      img:   "../images/brunei-tourism-website.png", link: "#https://sites.google.com/view/roboticstechonologyclub/" },
 
     { title: "Spark.bn Web App",
       desc:  "An app prototype platform of Spark.bn created during TVeT Challenge and further refined during NatHack with my team.",
@@ -178,15 +178,11 @@ const cvData = {
 
     { title: "Mini To-Do List App Design",
       desc:  "A mini project design using Figma tool for a To-Do List Application as part of school assignment.",
-      img:   "../images/spark.bn-app-UI.png", link: "#" },
+      img:   "../images/to-do-list-mobapp-design.png", link: "#" },
       
     { title: "Book Website Design",
       desc:  "Wireframe design for a book website as part of a mini school project.",
       img:   "../images/readit-wireframe.png", link: "#" },
-
-    { title: "bbb",
-      desc:  "A mini project design using Figma tool for a To-Do List Application as part of school assignment.",
-      img:   "../images/spark.bn-app-UI.png", link: "#" },
   ]
 };
 
@@ -376,7 +372,7 @@ function initCarousel() {
   const slides = cvData.iotSlides;
   track.innerHTML = slides.map((s, i) => `
     <div class="slide slide-${i % 3}" data-index="${i}">
-      <div class="slide-emoji">${s.emoji}</div>
+      ${s.img ? `<img class="slide-img" src="${s.img}" alt="${s.title}">` : (s.emoji ? `<div class="slide-emoji">${s.emoji}</div>` : '')}
       <h3>${s.title}</h3>
       <p>${s.desc}</p>
     </div>

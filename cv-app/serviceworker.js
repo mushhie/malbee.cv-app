@@ -2,7 +2,7 @@
 // serviceworker.js — caches the appshell for offline use
 // =====================================================
 
-const CACHE_NAME = "mycv-cache-v4";
+const CACHE_NAME = "mycv-cache-v5";
 
 const ASSETS_TO_CACHE = [
   "./manifest.json",
@@ -23,7 +23,12 @@ const ASSETS_TO_CACHE = [
   "./images/icon-96.png",
   "./images/icon-128.png",
   "./images/icon-152.png",
-  "./images/icon-512.png"
+  "./images/icon-512.png",
+  "./images/temp-n-humidity-sensor.jpeg",
+  "./images/soil-moisture-sensor.jpeg",
+  "./images/water-level-sensor.jpeg",
+  "./images/distance-sensor.jpeg",
+  "./images/light-sensor.jpeg"
 ];
 
 self.addEventListener("install", (event) => {
